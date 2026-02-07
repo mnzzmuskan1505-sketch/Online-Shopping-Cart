@@ -1,0 +1,65 @@
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Scanner;
+
+public class ShoppingCart {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        // ItemName -> Price
+        HashMap<String, Integer> priceList = new HashMap<>();
+        priceList.put("Mobile", 15000);
+        priceList.put("Bosch Microwave Oven", 50000);
+        priceList.put("Face Wash", 315);
+        priceList.put("Sunscreen Cream", 235);
+
+        ArrayList<String> cart = new ArrayList<>();
+
+        while (true) {
+            System.out.println("\n--- Online Shopping Cart ---");
+            System.out.println("1. Add Item");
+            System.out.println("2. View Cart");
+            System.out.println("3. Total Price");
+            System.out.println("4. Exit");
+            System.out.print("Enter choice: ");
+            int ch = sc.nextInt();
+
+            switch (ch) {
+
+                case 1:
+                    System.out.println("Available Items: " + priceList.keySet());
+                    sc.nextLine();
+                    System.out.print("Enter Item Name: ");
+                    String item = sc.nextLine();
+
+                    if (priceList.containsKey(item)) {
+                        cart.add(item);
+                        System.out.println("Added to Cart!");
+                    } else {
+                        System.out.println("Item Not Found!");
+                    }
+                    break;
+
+                case 2:
+                    System.out.println("Your Cart: " + cart);
+                    break;
+
+                case 3:
+                    int total = 0;
+                    for (String i : cart)
+                        total += priceList.get(i);
+                    System.out.println("Total Amount = Rs. " + total);
+                    break;
+
+                case 4:
+                    System.out.println("Thank you for shopping!");
+                    return;
+
+                default:
+                    System.out.println("Invalid Choice!");
+            }
+        }
+    }
+}
